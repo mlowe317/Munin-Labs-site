@@ -146,7 +146,9 @@ test('the intro video stays servable with range support while off the homepage',
 
 test('homepage is focused on OCR and intelligent document processing only', async () => {
   const html = await (await fetch(base + '/')).text();
-  assert.match(html, /<title>Munin Labs · Secure OCR and Intelligent Document Processing<\/title>/);
+  assert.match(html, /<title>Runa by Munin Labs · Secure OCR and Intelligent Document Processing<\/title>/);
+  assert.match(html, /<h2>See Runa working on your own documents\.<\/h2>/);
+  assert.match(html, /<a href="#platform">Runa<\/a>/);
   for (const off of [/call agent/i, /web application/i, /<video/]) assert.doesNotMatch(html, off);
   for (const value of ['statements', 'kyc', 'invoices', 'claims', 'contracts', 'forms', 'tax', 'other']) {
     assert.match(html, new RegExp(`name="documentTypes" value="${value}"`));

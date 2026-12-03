@@ -46,7 +46,8 @@ test('demo requests are emailed with reply-to set to the visitor', async () => {
   const m = t.sent[0];
   assert.equal(m.to, DEFAULT_NOTIFY_EMAIL);
   assert.equal(m.replyTo, 'Ada Lovelace <ada@example.com>');
-  assert.equal(m.subject, '[Munin Labs] Demo request: Analytical Engines (Ada Lovelace)');
+  assert.equal(m.subject, '[Munin Labs] Runa demo request: Analytical Engines (Ada Lovelace)');
+  assert.match(m.html, /New Runa demo request/);
   assert.match(m.text, /Documents: Bank statements, KYC & identity/);
   assert.match(m.text, /Monthly volume: 1,000 to 10,000 pages a month/);
   assert.match(m.html, /KYC &amp; identity/);

@@ -1,7 +1,7 @@
 {
   "name": "munin-labs-site",
   "version": "1.0.0",
-  "description": "Munin Labs company website: secure OCR and intelligent document processing.",
+  "description": "Munin Labs company website for Runa: secure OCR and intelligent document processing.",
   "private": true,
   "type": "module",
   "main": "server.js",
