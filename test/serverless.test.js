@@ -14,7 +14,7 @@ const quiet = { info() {}, error() {} };
 const tomorrow = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
 const demo = {
   name: 'Test Person', email: 'test@example.com', company: 'Example Corp',
-  services: ['ocr'], preferredDate: tomorrow, timeWindow: 'morning',
+  documentTypes: ['invoices'], preferredDate: tomorrow, timeWindow: 'morning',
 };
 
 function listen(app) {

@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 const quiet = { info() {}, error() {} };
 const demo = {
   id: 'abc', receivedAt: '2026-10-01T10:00:00.000Z', type: 'demo', name: 'Ada Lovelace', email: 'ada@example.com',
-  company: 'Analytical Engines', role: 'CTO', services: ['ocr', 'call-agents'], preferredDate: '2026-10-09',
+  company: 'Analytical Engines', role: 'CTO', documentTypes: ['statements', 'kyc'], volume: '1k-10k', preferredDate: '2026-10-09',
   timeWindow: 'morning', timezone: 'Europe/London', notes: 'Bring <sample> docs & forms',
 };
 const contact = {
@@ -47,7 +47,9 @@ test('demo requests are emailed with reply-to set to the visitor', async () => {
   assert.equal(m.to, DEFAULT_NOTIFY_EMAIL);
   assert.equal(m.replyTo, 'Ada Lovelace <ada@example.com>');
   assert.equal(m.subject, '[Munin Labs] Demo request: Analytical Engines (Ada Lovelace)');
-  assert.match(m.text, /Services: Secure OCR, AI Call Agents/);
+  assert.match(m.text, /Documents: Bank statements, KYC & identity/);
+  assert.match(m.text, /Monthly volume: 1,000 to 10,000 pages a month/);
+  assert.match(m.html, /KYC &amp; identity/);
   assert.match(m.text, /Preferred date: 2026-10-09 \(morning, Europe\/London\)/);
   assert.match(m.html, /Bring &lt;sample&gt; docs &amp; forms/, 'html body is escaped');
 });

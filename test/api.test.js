@@ -58,7 +58,8 @@ test('accepts a valid demo request and persists it', async () => {
     email: 'Ada@Example.com',
     company: 'Analytical Engines',
     role: 'CTO',
-    services: ['ocr', 'call-agents'],
+    documentTypes: ['statements', 'kyc'],
+    volume: '10k-100k',
     preferredDate: tomorrow,
     timeWindow: 'morning',
     timezone: 'Europe/London',
@@ -73,7 +74,8 @@ test('accepts a valid demo request and persists it', async () => {
   const record = JSON.parse(stored.trim().split('\n').pop());
   assert.equal(record.id, body.id);
   assert.equal(record.email, 'ada@example.com');
-  assert.deepEqual(record.services, ['ocr', 'call-agents']);
+  assert.deepEqual(record.documentTypes, ['statements', 'kyc']);
+  assert.equal(record.volume, '10k-100k');
 });
 
 test('rejects an invalid demo request with field errors', async () => {
@@ -81,14 +83,15 @@ test('rejects an invalid demo request with field errors', async () => {
     name: '',
     email: 'not-an-email',
     company: 'X',
-    services: ['nonsense'],
+    documentTypes: ['nonsense'],
+    volume: 'loads',
     preferredDate: '2001-01-01',
     timeWindow: 'midnight',
   });
   assert.equal(res.status, 400);
   const body = await res.json();
   assert.equal(body.ok, false);
-  for (const field of ['name', 'email', 'services', 'preferredDate', 'timeWindow']) {
+  for (const field of ['name', 'email', 'documentTypes', 'volume', 'preferredDate', 'timeWindow']) {
     assert.ok(body.errors[field], `expected error for ${field}`);
   }
 });
@@ -130,7 +133,7 @@ test('unknown API routes return JSON 404', async () => {
   assert.equal((await res.json()).ok, false);
 });
 
-test('serves the intro video with range support and its poster', async () => {
+test('the intro video stays servable with range support while off the homepage', async () => {
   const video = await fetch(base + '/media/munin-labs.mp4', { headers: { Range: 'bytes=0-1023' } });
   assert.equal(video.status, 206);
   assert.match(video.headers.get('content-type'), /video\/mp4/);
@@ -139,8 +142,14 @@ test('serves the intro video with range support and its poster', async () => {
   const poster = await fetch(base + '/media/munin-labs-poster.jpg', { method: 'HEAD' });
   assert.equal(poster.status, 200);
   assert.match(poster.headers.get('content-type'), /image\/jpeg/);
+});
+
+test('homepage is focused on OCR and intelligent document processing only', async () => {
   const html = await (await fetch(base + '/')).text();
-  assert.match(html, /<video[^>]*poster="\/media\/munin-labs-poster\.jpg"/);
-  assert.match(html, /<video[^>]*\bautoplay\b[^>]*\bmuted\b[^>]*\bloop\b[^>]*\bplaysinline\b/);
-  assert.match(html, /<source src="\/media\/munin-labs\.mp4" type="video\/mp4">/);
+  assert.match(html, /<title>Munin Labs · Secure OCR and Intelligent Document Processing<\/title>/);
+  for (const off of [/call agent/i, /web application/i, /<video/]) assert.doesNotMatch(html, off);
+  for (const value of ['statements', 'kyc', 'invoices', 'claims', 'contracts', 'forms', 'tax', 'other']) {
+    assert.match(html, new RegExp(`name="documentTypes" value="${value}"`));
+    assert.match(html, new RegExp(`data-doctype="${value}"`));
+  }
 });

@@ -1,7 +1,7 @@
 {
   "name": "munin-labs-site",
   "version": "1.0.0",
-  "description": "Munin Labs company website: secure OCR, AI call agents, and secure web application development.",
+  "description": "Munin Labs company website: secure OCR and intelligent document processing.",
   "private": true,
   "type": "module",
   "main": "server.js",

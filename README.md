@@ -1,7 +1,8 @@
 # Munin Labs website
 
-Company website for **Munin Labs**: the most secure OCR, the most capable and fastest
-go-to-market AI call agents, and the most secure web application development.
+Company website for **Munin Labs**: the most secure OCR and intelligent document
+processing (IDP). Documents are classified, extracted, validated and redacted inside the
+customer's own environment.
 
 The site is a static marketing page served by a small Node/Express app, plus a
 free in-browser OCR tool at `/free-ocr`. The app backs the two forms on the homepage:
@@ -91,7 +92,8 @@ lib/validate.js      Field validation and allow-lists for both forms
 lib/store.js         Append-only JSONL storage
 lib/notify.js        Webhook and SMTP notifications
 lib/rate-limit.js    Per-IP rate limiting for the form endpoints
-public/index.html    The site
+public/index.html    The site (platform, document types, security, pricing, demo and contact forms)
+public/media/        Intro video and poster (kept for reuse; not shown on the OCR-only homepage)
 public/free-ocr.html Free in-browser OCR tool
 public/css/styles.css
 public/js/app.js     Mobile nav, inline validation, form submission
@@ -111,6 +113,8 @@ before launch:
 - Contact email address in the `#contact` section and in `public/js/app.js` error messages
   (currently `lowematthew7@gmail.com`).
 - Demo length and business hours in the `#demo` and `#contact` sections.
+- Document types offered in the demo form: the chips and tiles in `public/index.html` and the
+  allow-list in `lib/validate.js` must match.
 
 ## Security notes
 
