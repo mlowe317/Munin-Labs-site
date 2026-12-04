@@ -1,6 +1,16 @@
 @echo off
 rem Double-click to start Runa on Windows.
 cd /d "%~dp0"
+rem If this folder came from git, fetch the latest version first.
+where git >nul 2>nul
+if not errorlevel 1 (
+  git rev-parse --is-inside-work-tree >nul 2>nul
+  if not errorlevel 1 (
+    echo Checking for updates...
+    git pull --ff-only --quiet || echo Could not update ^(offline or local changes^); starting the current version.
+    if exist node_modules call npm install --silent
+  )
+)
 where node >nul 2>nul
 if errorlevel 1 (
   echo Node.js is not installed. Install it from https://nodejs.org ^(version 22 or newer^), then try again.
