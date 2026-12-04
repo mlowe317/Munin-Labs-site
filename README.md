@@ -15,6 +15,12 @@ Submissions are validated, written to append-only JSON Lines files, and optional
 forwarded by webhook and/or email. There is no database and no third-party
 JavaScript.
 
+## The Runa app
+
+The product itself (document classification and extraction with Google Document AI,
+Claude and Supabase, with companies, use cases, review, training and an API) lives in
+[`runa/`](runa/README.md) as a separate app with its own `package.json` and deployment.
+
 ## Running locally
 
 Requires Node 20 or newer.

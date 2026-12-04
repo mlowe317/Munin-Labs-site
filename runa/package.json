@@ -1,0 +1,26 @@
+{
+  "name": "runa-app",
+  "version": "0.1.0",
+  "description": "Runa: document classification and extraction with Google Document AI and Claude, on Supabase.",
+  "private": true,
+  "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test \"test/**/*.test.js\"",
+    "vendor": "node scripts/vendor.mjs",
+    "test:db": "bash supabase/test/run.sh"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "@google-cloud/documentai": "^10.3.0",
+    "@supabase/supabase-js": "^2.120.0",
+    "express": "^5.3.0",
+    "multer": "^2.5.0"
+  }
+}

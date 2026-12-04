@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Runa</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css">
+  <script src="/vendor/supabase.js" defer></script>
+  <script src="/js/app.js" type="module"></script>
+</head>
+<body>
+  <header class="topbar" id="topbar" hidden>
+    <a class="brand" href="#/"><span class="brand-mark">R</span> Runa</a>
+    <nav class="topnav" id="topnav"></nav>
+    <div class="topbar-right" id="topbar-right"></div>
+  </header>
+  <main id="main" class="main" aria-live="polite">
+    <p class="muted center pad">Loading…</p>
+  </main>
+  <div id="toasts" class="toasts" role="status"></div>
+</body>
+</html>
