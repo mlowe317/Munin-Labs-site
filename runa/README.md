@@ -81,6 +81,10 @@ message.
 
 ### 4. Run it
 
+Double-click **Start Runa.command** (Mac) or **Start Runa.bat** (Windows). The first
+time, it creates `.env` and opens it for you to fill in; run it again after saving.
+It installs dependencies on first run and opens the app in your browser. Or by hand:
+
 ```bash
 cd runa
 cp .env.example .env    # fill it in
