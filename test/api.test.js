@@ -149,6 +149,8 @@ test('homepage is focused on OCR and intelligent document processing only', asyn
   assert.match(html, /<title>Runa by Munin Labs · Secure OCR and Intelligent Document Processing<\/title>/);
   assert.match(html, /<h2>See Runa working on your own documents\.<\/h2>/);
   assert.match(html, /<a href="#platform">Runa<\/a>/);
+  assert.doesNotMatch(html, /id="contact-form"/);
+  assert.match(html, /<section id="contact"[\s\S]*class="btn btn-primary" href="mailto:lowematthew7@gmail\.com">Email us<\/a>/);
   assert.match(html, /id="public-benefit"/);
   assert.match(html, /Munin Labs is a Public Benefit Company\./);
   assert.match(html, /Munin Labs, a <a href="#public-benefit">Public Benefit Company<\/a>/);

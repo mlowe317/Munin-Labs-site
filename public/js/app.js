@@ -166,11 +166,4 @@
     });
   }
 
-  const contactForm = document.getElementById('contact-form');
-  if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      submit(contactForm, '/api/contact', 'Message sent.', 'Thank you. We reply to every message within one business day.');
-    });
-  }
 })();

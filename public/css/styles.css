@@ -298,7 +298,13 @@ ul, ol { margin: 0; padding: 0; }
 .form-success p { margin: 0; color: var(--text-muted); max-width: 30rem; }
 
 /* Contact */
-.contact-details { display: grid; gap: 1rem; margin: 1.5rem 0 0; }
+.contact-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: clamp(1.5rem, 4vw, 2rem); display: grid; gap: 1.75rem;
+}
+.contact-card .cta-row { margin: 0; }
+.contact-details { display: grid; gap: 1.1rem; margin: 0; }
+.contact-details dd a { overflow-wrap: anywhere; }
 .contact-details dt { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); font-weight: 600; }
 .contact-details dd { margin: 0; font-weight: 500; }
 
