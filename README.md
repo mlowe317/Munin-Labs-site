@@ -1,6 +1,6 @@
 # Munin Labs website
 
-Company website for **Munin Labs** and its product **Runa**: the most secure OCR and
+Company website for **Munin Labs**, a Public Benefit Company, and its product **Runa**: the most secure OCR and
 intelligent document processing (IDP). Runa classifies, extracts, validates and redacts
 documents inside the customer's own environment. The free in-browser OCR tool is plain
 Tesseract and is deliberately not branded as Runa.

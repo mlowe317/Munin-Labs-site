@@ -219,6 +219,20 @@ ul, ol { margin: 0; padding: 0; }
 .founder { display: grid; grid-template-columns: 180px 1fr; gap: 2.5rem; align-items: start; }
 .founder-mark img { width: 140px; height: 140px; filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.5)); }
 
+/* Public Benefit Company */
+.pbc-card {
+  margin-top: clamp(2.5rem, 6vw, 4rem); padding: clamp(1.5rem, 4vw, 2.5rem); position: relative; overflow: hidden;
+  display: grid; grid-template-columns: 1fr 1.2fr; gap: 2rem 3rem; align-items: start;
+  background: var(--bg-alt); border: 1px solid var(--border); border-radius: var(--radius);
+}
+.pbc-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--accent); }
+.pbc-intro h2 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); }
+.pbc-intro p:last-child { margin: 0; }
+.pbc-points { list-style: none; display: grid; gap: 1.25rem; }
+.pbc-points h3 { font-size: 1.05rem; margin: 0 0 0.25rem; }
+.pbc-points p { margin: 0; color: var(--text-muted); }
+@media (max-width: 960px) { .pbc-card { grid-template-columns: 1fr; } }
+
 /* Pricing */
 .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2.5rem; }
 .price-card {

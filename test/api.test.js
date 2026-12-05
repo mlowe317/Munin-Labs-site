@@ -149,6 +149,11 @@ test('homepage is focused on OCR and intelligent document processing only', asyn
   assert.match(html, /<title>Runa by Munin Labs · Secure OCR and Intelligent Document Processing<\/title>/);
   assert.match(html, /<h2>See Runa working on your own documents\.<\/h2>/);
   assert.match(html, /<a href="#platform">Runa<\/a>/);
+  assert.match(html, /id="public-benefit"/);
+  assert.match(html, /Munin Labs is a Public Benefit Company\./);
+  assert.match(html, /Munin Labs, a <a href="#public-benefit">Public Benefit Company<\/a>/);
+  const ocr = await (await fetch(base + '/free-ocr')).text();
+  assert.match(ocr, /Munin Labs, a <a href="\/#public-benefit">Public Benefit Company<\/a>/);
   for (const off of [/call agent/i, /web application/i, /<video/]) assert.doesNotMatch(html, off);
   for (const value of ['statements', 'kyc', 'invoices', 'claims', 'contracts', 'forms', 'tax', 'other']) {
     assert.match(html, new RegExp(`name="documentTypes" value="${value}"`));
